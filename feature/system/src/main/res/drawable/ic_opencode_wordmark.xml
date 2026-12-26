@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PM Coder pixel wordmark on its 234 x 42 grid, drawn in one colour so a widget can tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="156dp"
+    android:height="28dp"
+    android:viewportWidth="234"
+    android:viewportHeight="42">
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.55" android:pathData="M0,6h24v6h-24z M0,6h6v30h-6z M18,12h6v12h-6z M0,24h24v6h-24z M30,6h24v6h-24z M30,6h6v30h-6z M48,6h6v30h-6z M39,12h6v18h-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M90,6h24v6h-24z M90,6h6v30h-6z M90,30h24v6h-24z M120,6h24v6h-24z M120,6h6v30h-6z M138,6h6v30h-6z M120,30h24v6h-24z M168,0h6v36h-6z M150,6h6v30h-6z M150,6h24v6h-24z M150,30h24v6h-24z M180,6h24v6h-24z M180,6h6v30h-6z M180,18h24v6h-24z M180,30h24v6h-24z M198,12h6v6h-6z M210,6h6v30h-6z M210,6h24v6h-24z M228,12h6v6h-6z" />
+</vector>

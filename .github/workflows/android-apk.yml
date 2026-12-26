@@ -1,0 +1,67 @@
+# Builds the PM Coder Android APK on GitHub.
+# - Every push to main, dev or a version tag builds a debug APK (installable, debug-signed).
+# - A version tag (v*) also creates a GitHub Release with the APK attached.
+# - Run it by hand from the Actions tab with "Run workflow".
+name: Build PM Coder Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master, dev]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install the SDK platform and build tools
+        run: yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the debug APK
+        env:
+          OC_VERSION_NAME: 0.1.0
+          OC_VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/PM-Coder-Android.apk"
+          sha256sum "dist/PM-Coder-Android.apk" > "dist/SHA256SUMS.txt"
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PM-Coder-Android-APK
+          path: dist/*
+          retention-days: 30
+
+      - name: Create a GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/PM-Coder-Android.apk
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
